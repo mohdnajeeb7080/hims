@@ -1,0 +1,12 @@
+{
+  "name": "hims",
+  "version": "1.0.0",
+  "description": "Hospital Information Management System",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client && npm run build --prefix client",
+    "start": "node server/index.js",
+    "dev:server": "node server/index.js",
+    "dev:client": "npm run dev --prefix client",
+    "publish-site": "npm install --prefix client && VITE_STATIC=true VITE_BASE=/hims/ npm run build --prefix client && rm -rf assets index.html && cp -r client/dist/* . && touch .nojekyll"
+  }
+}

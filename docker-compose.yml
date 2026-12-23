@@ -1,0 +1,26 @@
+# Starts PostgreSQL + the HIMS app together:   docker compose up --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hims
+    volumes:
+      - hims_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PORT: 5002
+      DATABASE_URL: postgres://postgres:postgres@db:5432/hims
+      JWT_SECRET: change-this-secret
+    ports:
+      - "5002:5002"
+
+volumes:
+  hims_data:
